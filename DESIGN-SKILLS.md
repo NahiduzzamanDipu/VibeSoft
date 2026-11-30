@@ -18,7 +18,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [heydamir/unslop](https://github.com/heydamir/unslop) · [@heydamir](https://github.com/heydamir) — A-transformation
 
-- Snapshot: **20,920 stars**, **1,287 forks**, last push **2026-11-15**; inspected source commit [`620163eedb35`](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d).
+- Snapshot: **24,192 stars**, **1,543 forks**, last push **2026-11-15T00:55:20Z**; inspected source commit [`620163eedb35`](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d).
 - License: **CC-BY-4.0**. Evidence: [README/docs](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d/README.md), [`SKILL.md`](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d/skills/unslop/SKILL.md), [license](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d/LICENSE).
 - Compatibility: Codex and other Agent Skills hosts.
 - Installation/dependencies and code risk: Requires attribution; optional snapshot helper requires Playwright and can navigate a supplied URL.
@@ -29,7 +29,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [@pbakaus](https://github.com/pbakaus) — B-polish + A-transformation + D-visual-verification
 
-- Snapshot: **115,742 stars**, **6,897 forks**, last push **2026-11-23**; inspected source commit [`b49177d32788`](https://github.com/pbakaus/impeccable/tree/b49177d32788f2dc585c42831d845dacf1ebed2c).
+- Snapshot: **119,521 stars**, **7,169 forks**, last push **2026-11-30T21:19:21Z**; inspected source commit [`b49177d32788`](https://github.com/pbakaus/impeccable/tree/b49177d32788f2dc585c42831d845dacf1ebed2c).
 - License: **Apache-2.0**. Evidence: [README/docs](https://github.com/pbakaus/impeccable/tree/b49177d32788f2dc585c42831d845dacf1ebed2c/README.md), [`SKILL.md`](https://github.com/pbakaus/impeccable/tree/b49177d32788f2dc585c42831d845dacf1ebed2c/.agents/skills/impeccable/SKILL.md), [license](https://github.com/pbakaus/impeccable/tree/b49177d32788f2dc585c42831d845dacf1ebed2c/LICENSE).
 - Compatibility: Codex CLI and other agent integrations.
 - Installation/dependencies and code risk: Installer/hooks can change project configuration. README documents a live Apply fallback that launches Codex or Claude with approval and sandbox bypass flags; avoid this path unless explicitly reviewed and authorized.
@@ -40,7 +40,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [Nutlope/hallmark](https://github.com/Nutlope/hallmark) · [@Nutlope](https://github.com/Nutlope) — A-transformation + D-visual-verification
 
-- Snapshot: **60,173 stars**, **3,285 forks**, last push **2026-11-11**; inspected source commit [`04977e15f3df`](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92).
+- Snapshot: **63,560 stars**, **3,528 forks**, last push **2026-11-11T11:56:16Z**; inspected source commit [`04977e15f3df`](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92).
 - License: **MIT**. Evidence: [README/docs](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/README.md), [`SKILL.md`](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/SKILL.md), [license](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/LICENSE).
 - Compatibility: Codex skill; browser/photo tooling integration.
 - Installation/dependencies and code risk: Installer removes an existing target directory before copying; --remove deletes known copies. Hook installer writes Claude settings at project or user scope. Review backups and settings changes before any run.
@@ -51,7 +51,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) · [@Leonxlnx](https://github.com/Leonxlnx) — A-transformation + C-design-system + D-visual-verification
 
-- Snapshot: **120,748 stars**, **8,107 forks**, last push **2026-11-22**; inspected source commit [`6c0b5c78f5d3`](https://github.com/Leonxlnx/taste-skill/tree/6c0b5c78f5d31776e2210305abaa210cdc0030bf).
+- Snapshot: **123,578 stars**, **8,350 forks**, last push **2026-11-26T23:58:12Z**; inspected source commit [`6c0b5c78f5d3`](https://github.com/Leonxlnx/taste-skill/tree/6c0b5c78f5d31776e2210305abaa210cdc0030bf).
 - License: **MIT**. Evidence: [README/docs](https://github.com/Leonxlnx/taste-skill/tree/6c0b5c78f5d31776e2210305abaa210cdc0030bf/README.md), [`SKILL.md`](https://github.com/Leonxlnx/taste-skill/tree/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md), [license](https://github.com/Leonxlnx/taste-skill/tree/6c0b5c78f5d31776e2210305abaa210cdc0030bf/LICENSE).
 - Compatibility: Codex plugin / skill; Node 22+ and Chromium-family browser required.
 - Installation/dependencies and code risk: install.sh creates symlinks in Codex/Claude skill directories. Gate can register a Codex stop hook, maintain project .taste-skill state, and block completion on open findings. Inspect hook scope and project writes before use.
@@ -62,7 +62,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [wwewtech/anti-slop-design](https://github.com/wwewtech/anti-slop-design) · [@wwewtech](https://github.com/wwewtech) — A-transformation
 
-- Snapshot: **5 stars**, **1 forks**, last push **2026-10-21**; inspected source commit [`071fd3c40a57`](https://github.com/wwewtech/anti-slop-design/tree/071fd3c40a57d1e6bd6953b4d10974afb4626d04).
+- Snapshot: **5 stars**, **2 forks**, last push **2026-10-21T06:26:39Z**; inspected source commit [`071fd3c40a57`](https://github.com/wwewtech/anti-slop-design/tree/071fd3c40a57d1e6bd6953b4d10974afb4626d04).
 - License: **MIT**. Evidence: [README/docs](https://github.com/wwewtech/anti-slop-design/tree/071fd3c40a57d1e6bd6953b4d10974afb4626d04/README.md), [`SKILL.md`](https://github.com/wwewtech/anti-slop-design/tree/071fd3c40a57d1e6bd6953b4d10974afb4626d04/skills/anti-slop-design/SKILL.md), [license](https://github.com/wwewtech/anti-slop-design/tree/071fd3c40a57d1e6bd6953b4d10974afb4626d04/LICENSE).
 - Compatibility: Portable SKILL.md plus npm metadata; multi-agent portability claimed.
 - Installation/dependencies and code risk: Low adoption; includes an additional zzprobe-in-working-repo skill whose purpose and scope need scrutiny; do not install without reviewing all shipped instructions.
@@ -73,7 +73,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) · [@elayadesign](https://github.com/elayadesign) — A-transformation (landing pages)
 
-- Snapshot: **16,510 stars**, **1,290 forks**, last push **2026-11-01**; inspected source commit [`456d9e0d3e2d`](https://github.com/elayadesign/ai-design-skills/tree/456d9e0d3e2d84c748bb143c6ca3d90c45e16213).
+- Snapshot: **17,002 stars**, **1,361 forks**, last push **2026-11-01T23:24:10Z**; inspected source commit [`456d9e0d3e2d`](https://github.com/elayadesign/ai-design-skills/tree/456d9e0d3e2d84c748bb143c6ca3d90c45e16213).
 - License: **MIT**. Evidence: [README/docs](https://github.com/elayadesign/ai-design-skills/tree/456d9e0d3e2d84c748bb143c6ca3d90c45e16213/README.md), [`SKILL.md`](https://github.com/elayadesign/ai-design-skills/tree/456d9e0d3e2d84c748bb143c6ca3d90c45e16213/skills/landing-page-design/SKILL.md), [license](https://github.com/elayadesign/ai-design-skills/tree/456d9e0d3e2d84c748bb143c6ca3d90c45e16213/LICENSE).
 - Compatibility: Agent Skills folders for Figma and landing-page design.
 - Installation/dependencies and code risk: Landing-page skill is strongly prescriptive and broad in trigger; overlaps with design builders.
@@ -84,7 +84,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [emilkowalski/skills](https://github.com/emilkowalski/skills) · [@emilkowalski](https://github.com/emilkowalski) — B-polish (motion and taste learning)
 
-- Snapshot: **59,121 stars**, **3,481 forks**, last push **2026-11-15**; inspected source commit [`64eb3deb9a5f`](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c).
+- Snapshot: **61,505 stars**, **3,678 forks**, last push **2026-11-29T17:58:00Z**; inspected source commit [`64eb3deb9a5f`](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c).
 - License: **MIT**. Evidence: [README/docs](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/README.md), [`SKILL.md`](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/learn-taste/SKILL.md), [license](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/LICENSE).
 - Compatibility: Skills CLI / Agent Skills.
 - Installation/dependencies and code risk: Several skills overlap with UI/UX candidates; curate individual skills.
@@ -95,7 +95,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [jakubkrehel/skills](https://github.com/jakubkrehel/skills) · [@jakubkrehel](https://github.com/jakubkrehel) — B-polish + C-design-system + design critique
 
-- Snapshot: **12,623 stars**, **493 forks**, last push **2026-11-19**; inspected source commit [`672ae44ace6a`](https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578).
+- Snapshot: **13,125 stars**, **529 forks**, last push **2026-11-19T04:11:32Z**; inspected source commit [`672ae44ace6a`](https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578).
 - License: **MIT**. Evidence: [README/docs](https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/README.md), [`SKILL.md`](https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/better-ui/SKILL.md), [license](https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/LICENSE).
 - Compatibility: Agent Skills with Claude plugin; portable SKILL.md paths.
 - Installation/dependencies and code risk: Useful narrow skills, but many separate instructions can overlap; select by role.
@@ -106,7 +106,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) · [@nextlevelbuilder](https://github.com/nextlevelbuilder) — C-design-system + searchable implementation reference
 
-- Snapshot: **153,380 stars**, **16,172 forks**, last push **2026-11-24**; inspected source commit [`f2f7266b0780`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/f2f7266b07805025421611656045e9b44b41e2eb).
+- Snapshot: **156,337 stars**, **16,485 forks**, last push **2026-11-30T07:04:38Z**; inspected source commit [`f2f7266b0780`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/f2f7266b07805025421611656045e9b44b41e2eb).
 - License: **MIT**. Evidence: [README/docs](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/f2f7266b07805025421611656045e9b44b41e2eb/README.md), [`SKILL.md`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/f2f7266b07805025421611656045e9b44b41e2eb/.claude/skills/ui-ux-pro-max/SKILL.md), [license](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/f2f7266b07805025421611656045e9b44b41e2eb/LICENSE).
 - Compatibility: Skill files distributed through project setup CLI.
 - Installation/dependencies and code risk: Large overlapping design catalog; review installer behavior before use.
@@ -117,7 +117,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [anthropics/skills](https://github.com/anthropics/skills) · [@anthropics](https://github.com/anthropics) — A-transformation (frontend-design) + separate browser testing skill
 
-- Snapshot: **199,560 stars**, **23,355 forks**, last push **2026-11-16**; inspected source commit [`e4bb5d960d87`](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba).
+- Snapshot: **202,768 stars**, **23,737 forks**, last push **2026-11-16T14:22:50Z**; inspected source commit [`e4bb5d960d87`](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba).
 - License: **No root license declared in GitHub metadata**. Evidence: [README/docs](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/README.md), [`SKILL.md`](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design/SKILL.md), [per-skill license](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design/LICENSE.txt).
 - Compatibility: Agent Skills; frontend-design and webapp-testing entries use SKILL.md.
 - Installation/dependencies and code risk: GitHub API reports no repository license; frontend-design SKILL.md points to per-skill LICENSE.txt. Review exact skill license and terms before redistribution.
@@ -128,8 +128,8 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [h3nryprod01/design-taste](https://github.com/h3nryprod01/design-taste) · [@h3nryprod01](https://github.com/h3nryprod01) — A-transformation + B-polish + D-visual-verification
 
-- Snapshot: **104 stars**, **12 forks**, last push **2026-11-09**; inspected source commit [`3218793173ba`](https://github.com/h3nryprod01/design-taste/tree/3218793173ba67d88840296a45b0aec189d0a224).
-- License: **MIT AND Apache-2.0**. Evidence: [README/docs](https://github.com/h3nryprod01/design-taste/tree/3218793173ba67d88840296a45b0aec189d0a224/README.md), [`SKILL.md`](https://github.com/h3nryprod01/design-taste/tree/3218793173ba67d88840296a45b0aec189d0a224/SKILL.md), [license](https://github.com/h3nryprod01/design-taste/tree/3218793173ba67d88840296a45b0aec189d0a224/LICENSE).
+- Snapshot: **110 stars**, **14 forks**, last push **2026-11-09T11:13:50Z**; inspected source commit [`3218793173ba`](https://github.com/h3nryprod01/design-taste/tree/3218793173ba67d88840296a45b0aec189d0a224).
+- License: **MIT**. Evidence: [README/docs](https://github.com/h3nryprod01/design-taste/tree/3218793173ba67d88840296a45b0aec189d0a224/README.md), [`SKILL.md`](https://github.com/h3nryprod01/design-taste/tree/3218793173ba67d88840296a45b0aec189d0a224/SKILL.md), [license](https://github.com/h3nryprod01/design-taste/tree/3218793173ba67d88840296a45b0aec189d0a224/LICENSE).
 - Compatibility: Portable SKILL.md with preflight checker and tests.
 - Installation/dependencies and code risk: Small adoption and composite upstream-derived pack; inspect bundled LICENSES and upstream sync drift before redistribution.
 - Scores, in rubric order: `4 · 4 · 4 · 4 · 4 · 4 · 4 · 4 · 3 · 4 · 4 · 4 · 4 · 3`.
@@ -139,7 +139,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) · [@microsoft](https://github.com/microsoft) — D-visual-verification-tool
 
-- Snapshot: **15,412 stars**, **955 forks**, last push **2026-11-18**; inspected source commit [`c872a33cec77`](https://github.com/microsoft/playwright-cli/tree/c872a33cec77fa03c28fa7c6d1ad99d15d04ce42).
+- Snapshot: **15,569 stars**, **968 forks**, last push **2026-11-30T10:49:41Z**; inspected source commit [`c872a33cec77`](https://github.com/microsoft/playwright-cli/tree/c872a33cec77fa03c28fa7c6d1ad99d15d04ce42).
 - License: **Apache-2.0**. Evidence: [README/docs](https://github.com/microsoft/playwright-cli/tree/c872a33cec77fa03c28fa7c6d1ad99d15d04ce42/README.md), [`SKILL.md`](https://github.com/microsoft/playwright-cli/tree/c872a33cec77fa03c28fa7c6d1ad99d15d04ce42/skills/playwright-cli/SKILL.md), [license](https://github.com/microsoft/playwright-cli/tree/c872a33cec77fa03c28fa7c6d1ad99d15d04ce42/LICENSE).
 - Compatibility: Standalone npm CLI for Playwright browser control; includes optional skill.
 - Installation/dependencies and code risk: Tool, not a design skill. Browser navigation and interaction operate on real targets; use authorized URLs. Repository maintenance helper uses child_process execSync and deletes/replaces its generated skill destination; do not run it blindly.
@@ -150,7 +150,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [JaimeJunr/claude-code-frontend-skills](https://github.com/JaimeJunr/claude-code-frontend-skills) · [@JaimeJunr](https://github.com/JaimeJunr) — A/B/C orchestration collection (Claude plugin marketplace)
 
-- Snapshot: **11 stars**, **1 forks**, last push **2026-11-23**; inspected source commit [`d82f1db8f6bc`](https://github.com/JaimeJunr/claude-code-frontend-skills/tree/d82f1db8f6bceda64a5823728ff352a573e0c2eb).
+- Snapshot: **12 stars**, **2 forks**, last push **2026-11-25T03:18:18Z**; inspected source commit [`d82f1db8f6bc`](https://github.com/JaimeJunr/claude-code-frontend-skills/tree/d82f1db8f6bceda64a5823728ff352a573e0c2eb).
 - License: **NOASSERTION**. Evidence: [README/docs](https://github.com/JaimeJunr/claude-code-frontend-skills/tree/d82f1db8f6bceda64a5823728ff352a573e0c2eb/README.md), [`SKILL.md`](https://github.com/JaimeJunr/claude-code-frontend-skills/tree/d82f1db8f6bceda64a5823728ff352a573e0c2eb/plugins/frontend-stack/skills/frontend-stack/SKILL.md), [license](https://github.com/JaimeJunr/claude-code-frontend-skills/tree/d82f1db8f6bceda64a5823728ff352a573e0c2eb/LICENSE).
 - Compatibility: Claude Code plugin marketplace; router plus bundled upstream skill plugins.
 - Installation/dependencies and code risk: Repository aggregates and syncs third-party skills. Parent license metadata is NOASSERTION and some optional plugins call paid services; do not mirror/install as a bundle until per-plugin licensing, sync scripts, and dependencies are reviewed.
@@ -161,7 +161,7 @@ The vector order is: `1` distinctive visual direction; `2` anti slop; `3` typogr
 
 ## [phcodesage/anti-slop-atlas](https://github.com/phcodesage/anti-slop-atlas) · [@phcodesage](https://github.com/phcodesage) — Reference catalog only
 
-- Snapshot: **3 stars**, **2 forks**, last push **2026-09-23**; inspected source commit [`011ef0c086f7`](https://github.com/phcodesage/anti-slop-atlas/tree/011ef0c086f7a3e7054e3f95a26e2b6fbfe1fb18).
+- Snapshot: **3 stars**, **2 forks**, last push **2026-09-23T21:00:37Z**; inspected source commit [`011ef0c086f7`](https://github.com/phcodesage/anti-slop-atlas/tree/011ef0c086f7a3e7054e3f95a26e2b6fbfe1fb18).
 - License: **CC0-1.0**. Evidence: [README/docs](https://github.com/phcodesage/anti-slop-atlas/tree/011ef0c086f7a3e7054e3f95a26e2b6fbfe1fb18/README.md), No SKILL.md found; README/catalog only., [license](https://github.com/phcodesage/anti-slop-atlas/tree/011ef0c086f7a3e7054e3f95a26e2b6fbfe1fb18/LICENSE).
 - Compatibility: Curated directory only; no SKILL.md found.
 - Installation/dependencies and code risk: Discovery reference, not executable skill; very low adoption and older snapshot activity.
