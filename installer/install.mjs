@@ -41,7 +41,10 @@ function expandHome(value) {
   return value.replace(/^~(?=$|[\\/])/, os.homedir());
 }
 
+const SKILL_ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 export function resolveInstallRoot(agent, scope, projectPath = process.cwd()) {
+  if (scope !== 'project' && scope !== 'user') throw new Error("Scope must be 'project' or 'user'.");
   const config = agentsManifest.agents[agent];
   if (!config) throw new Error(`Unknown agent '${agent}'. Choose: ${Object.keys(agentsManifest.agents).join(', ')}`);
   if (!config.verified || !config[`${scope}_path`]) throw new Error(`${config.label} has no verified ${scope}-scope SKILL.md installation path. No files were changed.`);
@@ -50,7 +53,6 @@ export function resolveInstallRoot(agent, scope, projectPath = process.cwd()) {
     if (!fs.existsSync(project) || !fs.statSync(project).isDirectory()) throw new Error(`Project directory does not exist: ${project}`);
     return path.resolve(fs.realpathSync(project), config.project_path);
   }
-  if (scope !== 'user') throw new Error("Scope must be 'project' or 'user'.");
 
   if (agent === 'codex') {
     const codexHome = process.env.CODEX_HOME ? path.resolve(expandHome(process.env.CODEX_HOME)) : path.join(fs.realpathSync(os.homedir()), '.codex');
@@ -85,16 +87,17 @@ function assertNoSymlinkComponents(destination) {
   let current = root;
   for (const part of parts) {
     current = path.join(current, part);
-    if (!fs.existsSync(current)) continue;
-    if (fs.lstatSync(current).isSymbolicLink()) throw new Error(`Refusing a symlink in the destination path: ${current}`);
+    let stat;
+    try { stat = fs.lstatSync(current); } catch (error) { if (error.code === 'ENOENT') continue; throw error; }
+    if (stat.isSymbolicLink()) throw new Error(`Refusing a symlink in the destination path: ${current}`);
   }
 }
 
-function getSkill(id) {
+function getSkill(id, agent) {
   const entry = skillsManifest.skills.find((item) => item.id === id);
   if (!entry || !entry.installable || entry.review_status !== 'approved') throw new Error(`Skill '${id}' is not an approved installable skill.`);
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw new Error(`Unsafe skill identifier: ${id}`);
-  if (!entry.supported_agents.includes(currentAgent)) throw new Error(`Skill '${id}' is not approved for ${currentAgent}.`);
+  if (!SKILL_ID_RE.test(id)) throw new Error(`Unsafe skill identifier: ${id}`);
+  if (!entry.supported_agents.includes(agent)) throw new Error(`Skill '${id}' is not approved for ${agent}.`);
   const source = path.resolve(repoRoot, entry.path);
   if (!isWithin(path.join(repoRoot, 'skills'), source)) throw new Error(`Skill source escapes skills/: ${entry.path}`);
   const skillFile = path.join(source, 'SKILL.md');
@@ -144,48 +147,8 @@ async function confirm(options, message) {
   finally { rl.close(); }
 }
 
-function copyInstalledSkill(entry, target, options) {
-  assertNoSymlinkComponents(target);
-  if (fs.existsSync(target)) {
-    if (!options.replace) {
-      console.log(`SKIP ${entry.id}: destination already exists (use --update to back it up before replacing).`);
-      return 'skipped';
-    }
-    const backupRoot = path.join(path.dirname(target), '.vibesoft-backups');
-    const backup = path.join(backupRoot, `${entry.id}-${new Date().toISOString().replaceAll(':', '-')}-${crypto.randomBytes(3).toString('hex')}`);
-    fs.mkdirSync(backupRoot, { recursive: true });
-    const stage = path.join(path.dirname(target), `.${entry.id}.vibesoft-stage-${crypto.randomBytes(6).toString('hex')}`);
-    fs.mkdirSync(stage, { recursive: false });
-    try {
-      copySkill(entry.source, stage);
-      const sourceHash = treeHash(entry.source);
-      const stagedHash = treeHash(stage);
-      if (sourceHash !== stagedHash) throw new Error(`Copied content verification failed for ${entry.id}.`);
-      const marker = {
-        managed_by: 'VibeSoft installer',
-        skill_id: entry.id,
-        source_repository: entry.source_repository,
-        installed_at: new Date().toISOString(),
-        sha256: stagedHash
-      };
-      fs.writeFileSync(path.join(stage, '.vibesoft-origin.json'), `${JSON.stringify(marker, null, 2)}\n`, { flag: 'wx' });
-      if (fs.existsSync(target)) {
-        fs.renameSync(target, backup);
-        console.log(`Backup: ${backup}`);
-      }
-      try { fs.renameSync(stage, target); }
-      catch (error) {
-        if (fs.existsSync(backup) && !fs.existsSync(target)) fs.renameSync(backup, target);
-        throw error;
-      }
-      console.log(`INSTALLED ${entry.id}: ${target} (verified SHA-256 ${stagedHash})`);
-      return 'installed';
-    } catch (error) {
-      if (fs.existsSync(stage)) fs.rmSync(stage, { recursive: true, force: true });
-      throw error;
-    }
-  }
-  const stage = path.join(path.dirname(target), `.${entry.id}.vibesoft-stage-${crypto.randomBytes(6).toString('hex')}`);
+function stageSkill(entry, parentDir) {
+  const stage = path.join(parentDir, `.${entry.id}.vibesoft-stage-${crypto.randomBytes(6).toString('hex')}`);
   fs.mkdirSync(stage, { recursive: false });
   try {
     copySkill(entry.source, stage);
@@ -200,24 +163,63 @@ function copyInstalledSkill(entry, target, options) {
       sha256: stagedHash
     };
     fs.writeFileSync(path.join(stage, '.vibesoft-origin.json'), `${JSON.stringify(marker, null, 2)}\n`, { flag: 'wx' });
-    fs.renameSync(stage, target);
-    console.log(`INSTALLED ${entry.id}: ${target} (verified SHA-256 ${stagedHash})`);
+    return { stage, sha256: stagedHash };
   } catch (error) {
     if (fs.existsSync(stage)) fs.rmSync(stage, { recursive: true, force: true });
     throw error;
   }
+}
+
+function copyInstalledSkill(entry, target, options) {
+  assertNoSymlinkComponents(target);
+  const exists = fs.existsSync(target);
+  if (exists && !options.replace) {
+    console.log(`SKIP ${entry.id}: destination already exists (use --update to back it up before replacing).`);
+    return 'skipped';
+  }
+  const { stage, sha256 } = stageSkill(entry, path.dirname(target));
+  let backup = null;
+  try {
+    if (exists) {
+      const backupRoot = path.join(path.dirname(target), '.vibesoft-backups');
+      assertNoSymlinkComponents(backupRoot);
+      backup = path.join(backupRoot, `${entry.id}-${new Date().toISOString().replaceAll(':', '-')}-${crypto.randomBytes(3).toString('hex')}`);
+      fs.mkdirSync(backupRoot, { recursive: true });
+      fs.renameSync(target, backup);
+      console.log(`Backup: ${backup}`);
+    }
+    try { fs.renameSync(stage, target); }
+    catch (error) {
+      if (backup && fs.existsSync(backup) && !fs.existsSync(target)) fs.renameSync(backup, target);
+      throw error;
+    }
+  } catch (error) {
+    if (fs.existsSync(stage)) fs.rmSync(stage, { recursive: true, force: true });
+    throw error;
+  }
+  console.log(`INSTALLED ${entry.id}: ${target} (verified SHA-256 ${sha256})`);
   return 'installed';
 }
 
+function readOwnershipMarker(markerPath, target) {
+  let raw;
+  try { raw = JSON.parse(fs.readFileSync(markerPath, 'utf8')); }
+  catch { throw new Error(`Invalid ownership marker: ${target}`); }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error(`Invalid ownership marker: ${target}`);
+  return raw;
+}
+
 function uninstallSkill(id, root, options) {
+  if (!SKILL_ID_RE.test(id)) throw new Error(`Unsafe skill identifier: ${id}`);
   const target = path.resolve(root, id);
   if (!isWithin(root, target) || target === root) throw new Error(`Unsafe uninstall destination: ${target}`);
+  assertNoSymlinkComponents(target);
   if (!fs.existsSync(target)) { console.log(`SKIP ${id}: not installed at ${target}`); return 'skipped'; }
   const markerPath = path.join(target, '.vibesoft-origin.json');
-  if (!fs.existsSync(markerPath)) throw new Error(`Refusing to remove unmanaged directory: ${target}`);
-  const marker = JSON.parse(fs.readFileSync(markerPath, 'utf8'));
+  if (!fs.existsSync(markerPath) || !fs.statSync(markerPath).isFile()) throw new Error(`Refusing to remove unmanaged directory: ${target}`);
+  const marker = readOwnershipMarker(markerPath, target);
   if (marker.managed_by !== 'VibeSoft installer' || marker.skill_id !== id) throw new Error(`Invalid ownership marker: ${target}`);
-  if (treeHash(target) !== marker.sha256 && !options.force) throw new Error(`Skill '${id}' changed since installation. Refusing removal; inspect it and use --force only if you want to discard those edits.`);
+  if (!options.force && treeHash(target) !== marker.sha256) throw new Error(`Skill '${id}' changed since installation. Refusing removal; inspect it and use --force only if you want to discard those edits.`);
   if (options.dryRun) { console.log(`WOULD REMOVE ${id}: ${target}`); return 'would-remove'; }
   fs.rmSync(target, { recursive: true, force: false });
   console.log(`REMOVED ${id}: ${target}`);
@@ -228,7 +230,6 @@ function printHelp() {
   console.log(`VibeSoft safe skill installer\n\nUsage:\n  node installer/install.mjs --agent <id> --scope <project|user> [--project PATH] (--skill ID[,ID] | --category ID[,ID] | --all) [--dry-run] [--yes] [--update]\n  node installer/install.mjs --agent <id> --scope <project|user> --skill ID --uninstall [--force]\n  node installer/install.mjs --detect\n\nAvailable agents: ${Object.keys(agentsManifest.agents).join(', ')}\nAvailable skills: ${skillsManifest.skills.map((skill) => `${skill.id} (${skill.category})`).join(', ')}\n\nThird-party candidates are not installable from this catalog. The installer only copies reviewed skills shipped in this repository. --update backs up existing managed destinations before replacing them.`);
 }
 
-let currentAgent;
 export async function run(argv = process.argv.slice(2)) {
   const options = parseArgs(argv);
   if (options.help) return printHelp();
@@ -239,17 +240,17 @@ export async function run(argv = process.argv.slice(2)) {
   }
   if (!options.agent) throw new Error('--agent is required.');
   if (!['project', 'user'].includes(options.scope)) throw new Error("--scope must be 'project' or 'user'.");
-  currentAgent = options.agent;
   const root = resolveInstallRoot(options.agent, options.scope, options.project);
   assertNoSymlinkComponents(root);
   const selectedIds = options.all
     ? skillsManifest.skills.filter((skill) => skill.installable && skill.review_status === 'approved' && skill.supported_agents.includes(options.agent)).map((skill) => skill.id)
     : skillsManifest.skills.filter((skill) => (options.skill.includes(skill.id) || options.category.includes(skill.category)) && skill.installable && skill.review_status === 'approved' && skill.supported_agents.includes(options.agent)).map((skill) => skill.id);
   if (options.uninstall && !options.skill.length) throw new Error('--uninstall requires one or more --skill IDs.');
+  if (options.uninstall && options.replace) throw new Error('--uninstall cannot be combined with --update.');
   if (!options.uninstall && options.skill.some((id) => !selectedIds.includes(id))) throw new Error('One or more selected skills are unknown, unapproved, or incompatible. Nothing was changed.');
   if (!options.uninstall && !selectedIds.length) throw new Error('Select skills with --skill, --category, or --all. Nothing was changed.');
-  const ids = options.uninstall ? options.skill : [...new Set(selectedIds)];
-  const entries = options.uninstall ? [] : ids.map(getSkill);
+  const ids = options.uninstall ? [...new Set(options.skill)] : [...new Set(selectedIds)];
+  const entries = options.uninstall ? [] : ids.map((id) => getSkill(id, options.agent));
   console.log(`${options.dryRun ? 'DRY RUN: ' : ''}${options.uninstall ? 'Uninstall' : 'Install'} ${ids.join(', ')} for ${options.agent} (${options.scope}) at ${root}`);
   if (!await confirm(options, options.scope === 'user' ? 'This writes to your user-level skills directory. Continue?' : 'Write the selected skills into this project?')) {
     console.log('Cancelled. No files were changed.'); return;

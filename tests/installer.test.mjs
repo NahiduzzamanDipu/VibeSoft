@@ -25,6 +25,10 @@ test('refuses agents without a verified SKILL.md destination', () => {
   assert.throws(() => resolveInstallRoot('windsurf', 'project'), /no verified project-scope/i);
 });
 
+test('rejects invalid install scope', () => {
+  assert.throws(() => resolveInstallRoot('codex', 'global'), /Scope must be 'project' or 'user'/);
+});
+
 test('dry-run is read-only', () => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'vibesoft-dry-'));
   try {
@@ -81,5 +85,34 @@ test('rejects unapproved external skills', () => {
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /unknown, unapproved, or incompatible/);
     assert.equal(fs.existsSync(path.join(temp, '.agents')), false);
+  } finally { fs.rmSync(temp, { recursive: true, force: true }); }
+});
+
+test('uninstall validates skill ids, rejects malformed ownership markers, and rejects --update', () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'vibesoft-uninstall-safety-'));
+  try {
+    const nestedDir = path.join(temp, '.agents', 'skills', 'nested', 'skill');
+    fs.mkdirSync(nestedDir, { recursive: true });
+    let result = cli(['--agent', 'codex', '--scope', 'project', '--project', temp, '--skill', 'nested/skill', '--uninstall', '--yes']);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /Unsafe skill identifier/);
+    assert.equal(fs.existsSync(nestedDir), true);
+
+    const unmanagedDir = path.join(temp, '.agents', 'skills', 'custom-skill');
+    fs.mkdirSync(unmanagedDir, { recursive: true });
+    result = cli(['--agent', 'codex', '--scope', 'project', '--project', temp, '--skill', 'custom-skill', '--uninstall', '--yes']);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /Refusing to remove unmanaged directory/);
+    assert.equal(fs.existsSync(unmanagedDir), true);
+
+    fs.writeFileSync(path.join(unmanagedDir, '.vibesoft-origin.json'), '{not-json', 'utf8');
+    result = cli(['--agent', 'codex', '--scope', 'project', '--project', temp, '--skill', 'custom-skill', '--uninstall', '--yes']);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /Invalid ownership marker/);
+    assert.equal(fs.existsSync(unmanagedDir), true);
+
+    result = cli(['--agent', 'codex', '--scope', 'project', '--project', temp, '--skill', 'frontend-design', '--uninstall', '--update', '--yes']);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /--uninstall cannot be combined with --update/);
   } finally { fs.rmSync(temp, { recursive: true, force: true }); }
 });
